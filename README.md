@@ -1,4 +1,4 @@
-中文 | [English](./README_EN.md)
+**中文** | [English](./README_EN.md)
 
 <p align="center">
   <img src="assets/social-preview.jpg" alt="MADBRiEF MCP & Agent Skill — Marketing Intelligence for AI Agents" width="100%">
@@ -6,29 +6,94 @@
 
 # MADBRiEF MCP & Agent Skill
 
-> **MADBRiEF（疯狂简报）** 面向 AI Agent 的营销情报、结构化案例库与 **MAD标讯** 商机雷达官方接入包（Remote Streamable HTTP MCP `v1.7.0` · 14 项工具）。
+把每天更新的 100+ 营销媒体精选、结构化品牌战役案例与 16 类广告营销招投标情报，直接装进你的 AI 助手里（`v1.7.0`）。
 
-- **版本与阶段**：`v1.7.0`（线上托管远程 MCP 接入与生态分发包）
-- **在线入口**：[Agent 接入中心](https://madbrief.com/agent) · [Skill 规范](https://madbrief.com/SKILL.md) · [API 密钥管理](https://madbrief.com/account/api-keys) · [MAD Pro / Team 套餐](https://madbrief.com/membership)
-
----
-
-## 适用人群与使用边界
-
-### 适用场景
-- **品牌市场部 / 增长团队**：每日早报自动汇总、行业合规与流量平台政策追踪、品牌战役方法论拆解与营销日历五道门节点规划。
-- **广告 / 公关 / 咨询机构（Agency）**：16 类广告营销政企招投标与供应商招募筛选、T-60d Pre-RFP 甲方换供预警、合作代理商/甲方实战情报档案背调。
-- **AI Agent / 自动化工作流开发者**：通过 Claude Code、Cursor、Claude Desktop、Codex、OpenClaw、Dify 或 Coze 接入营销垂直知识底座，或基于 GitHub Actions 运行零依赖飞书每日营销早报。
-
-### 决策边界与不适用场景
-- **仅提供结构化营销情报与公开招投标线索**，不替代投放账户后台操作、发票/合同管理或通用非营销领域网页搜索。
-- **字面匹配与语义检索区分**：`search_articles`、`list_cases` 的关键词与品牌筛选为字面子串匹配；当品牌全称未命中时应放宽过滤并用行业简称复查，开放性主题查询请使用 `search_knowledge`。
-- **空结果与权限锁定**：返回空数组 `[]` 仅表示库内未命中当前筛选条件，不等同于“业内不存在”；基础档密钥调用进阶工具或深字段被锁定时，不得编造未返回字段。
-- **官方原文为准**：所有标讯预算、报名截止时间与资质要求均须以政企采购官方原文公告为准。
+- **适合做每日营销早报**：不用早上刷几十个公众号，直接让 AI 按「战役 / 信号 / 洞察 / 工具栈」整理今日重点与平台新规。
+- **适合找品牌案例与策略参考**：按品牌、行业或主题查结构化案例拆解、投放媒介组合与营销日历五道门节点思路。
+- **适合代理商与 BD 盯招投标商机**：按地域、预算和需求类别筛选政企采购与品牌招募，提前预警潜在换供客户并调取甲方/乙方背调档案。
 
 ---
 
-## 架构概览
+## 30 秒快速上手
+
+### 方式一：普通用户 / 零代码直连（推荐）
+
+- **OpenClaw / ClawHub**：打开 [clawhub.ai/qomob/skills/madbrief](https://clawhub.ai/qomob/skills/madbrief) 或运行 `clawhub install madbrief` 安装。**未配置密钥也能直接体验近期公开营销热点**。
+- **WorkBuddy 桌面端**：在 WorkBuddy 连接器市场搜索 `MADBRiEF营销情报`，填入你的 `mk_` 密钥即可使用。
+- **Dify / Coze（扣子）/ FastGPT**：在自定义工具中导入本仓库的 [`dify-openapi.yaml`](./dify-openapi.yaml)，认证方式选 Header Bearer（`Authorization: Bearer mk_...`）。
+
+> 需要使用完整日报、案例库、语义检索或商机标讯能力，请登录 [MADBRiEF 密钥管理页](https://madbrief.com/account/api-keys) 获取 `mk_` API 密钥；招投标与深度策略工具需开通 [MAD Pro / Team](https://madbrief.com/membership)。
+
+### 方式二：Claude Code / Cursor / Codex 接入
+
+**Claude Code（一行命令）**：
+```bash
+claude mcp add --transport http madbrief https://madbrief.com/api/v1/mcp \
+  --header "Authorization: Bearer mk_your_api_key_here"
+```
+
+**Cursor / Claude Desktop（`mcpServers` 配置）**：
+```json
+{
+  "mcpServers": {
+    "madbrief": {
+      "type": "http",
+      "url": "https://madbrief.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MADBRIEF_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+**OpenAI Codex（`config.toml`）**：
+```toml
+[mcp_servers.madbrief]
+url = "https://madbrief.com/api/v1/mcp"
+bearer_token_env_var = "MADBRIEF_API_KEY"
+```
+
+### 试试这样问（真实效果示例）
+
+**你对 AI 说**：
+> 帮我看看今天的 MADBRiEF 营销日报，按重点整理给我；顺便查一下上海最近预算 30 万以上的整合营销招标意向。
+
+**AI 会自动调用工具并整理输出**：
+```text
+【今日 MADBRiEF 营销早报】
+1. Campaign 战役：某新茶饮联名非遗节点全渠道声量复盘（评分 88 · 来源：品牌官方通告）
+2. Signal 信号：主流短视频平台更新本地生活达人分销合规规则（评分 91 · 来源：平台规则中心）
+...
+
+【上海整合营销采购意向（≥ 30 万）】
+1. 某文旅集团 2026 年度整合营销推广项目 · 阶段：采购意向 · 预算：120 万元 · 预计采购时间：...
+   注：预算、报名截止时间及资质要求请以政企采购官方原文公告为准。
+```
+
+---
+
+## 按场景怎么问 & 实用提示
+
+| 你想做什么 | 可以这样问 AI | 权限要求 |
+| :--- | :--- | :--- |
+| **看近期营销热点（免密钥体验）** | “用 MADBRiEF 看看近 48 小时有哪些高信号营销资讯？” | 无需密钥（通过 ClawHub / `/feed/agent`） |
+| **读今日日报与事件脉络** | “把今天的营销日报按战役/信号/洞察整理重点，附上近 7 天行业热议事件。” | 基础 API 密钥（100 次/月基础额度） |
+| **查品牌战役与行业案例** | “搜一下招行或近期快消品牌战役案例，给出创意洞察、媒介组合和可复用方法论。” | 基础 API 密钥（4 项深度复盘字段需 Pro/Team） |
+| **盯广告标讯、换供与机构背调** | “查华东近期数字营销招标，预测快消潜在换供品牌，并调取这家代理商的背调档案。” | MAD Pro / Team |
+| **看营销节点与策略建议** | “接下来 30 天有哪些高价值营销节点？给我 B2B 内容营销的策略建议和支撑案例。” | MAD Pro / Team |
+
+**几个实用小提示**：
+- **搜品牌名没命中时**：资讯和案例检索按标题/品牌字面匹配，如果搜全称（例如「招商银行」）没有结果，试着用简称（例如「招行」）或直接问开放性问题让 AI 走语义检索。
+- **空结果与权限提示**：如果返回空列表，仅代表库内暂未匹配当前筛选条件；如果提示某项工具或案例深度字段未解锁，前往 [madbrief.com/membership](https://madbrief.com/membership) 升级后**存量密钥即时生效，无需重配**。
+- **只读与安全约定**：本接入包只做只读情报检索，不操作你的投放账户，也不会上传你的本地隐私文件；请在查询中避免输入未公开的客户商业机密。
+
+---
+
+<details>
+<summary><strong>开发者与审计详情（14 项工具清单、架构图、飞书早报脚本、目录结构与本地校验）</strong></summary>
+
+### 1. 架构概览
 
 ```mermaid
 flowchart LR
@@ -44,13 +109,11 @@ flowchart LR
   FeedClient -->|可选 MADBRIEF_API_KEY| REST
 ```
 
----
-
-## 能力矩阵（14 项工具 + 免密钥体验流）
+### 2. 14 项工具与 REST 接口映射
 
 | 分层 | 工具名 | 能力说明 | 接口映射 |
 | :--- | :--- | :--- | :--- |
-| **免密钥快速体验** | — | 近 48 小时去重高信号营销资讯流（无需 API Key，仅公开近期资讯） | `GET /feed/agent` |
+| **免密钥体验** | — | 近 48 小时去重高信号营销资讯流（仅公开近期资讯） | `GET /feed/agent` |
 | **基础只读（6 项）** | `search_articles` | 搜索精选营销资讯（分类 / 行业 / 标题关键词筛选） | `GET /api/v1/open/articles` |
 | （基础额度 100 次/月） | `get_article` | 获取单篇营销资讯详情（6 维评分 + 证据链 + 摘要） | `GET /api/v1/open/articles/{id}` |
 | | `list_cases` | 检索结构化品牌营销案例库（`compact` / `full`；基础档锁定 4 项深字段） | `GET /api/v1/open/cases` |
@@ -66,60 +129,9 @@ flowchart LR
 | | `list_calendar_events` | 查询即将到来的营销日历节点（大促 / 展会 / 政策窗口） | `GET /api/v1/open/calendar` |
 | | `get_calendar_gates` | 获取单个日历节点的五道门深度策略推演 | `GET /api/v1/open/calendar/{id}/gates` |
 
-### 示例输入与输出约定
+结构化错误约定：`SCOPE_NOT_GRANTED`（403）、`MONTHLY_QUOTA_EXCEEDED`（429）、`TENDER_DAILY_LIMIT_EXCEEDED`（429）均返回 `isError: true` 与升级指引 `https://madbrief.com/membership`，Agent 不得重试或编造数据；`RATE_LIMIT_EXCEEDED`（429）按 `retry_after_seconds`（默认 60 秒）退避后最多重试 1 次。
 
-- **输入示例**：
-  - 「读取今天的 MADBRiEF 营销日报，按战役/信号/洞察/工具栈四频道整理重点」 → 调用 `get_daily_digest()`
-  - 「查询上海近期整合营销或文旅推广招标意向」 → 调用 `list_tenders(region="上海", stage="intent|bidding")`
-  - 「预测快消行业近期可能换供的客户，并调取重点机构背调档案」 → 调用 `predict_account_renewals(industry="fmcg")` + `get_org_profile(id)`
-- **异常与失败行为**：
-  - `SCOPE_NOT_GRANTED`（403）/ `MONTHLY_QUOTA_EXCEEDED`（429）/ `TENDER_DAILY_LIMIT_EXCEEDED`（429）：工具返回 `isError: true` 与升级指引 `https://madbrief.com/membership`，Agent **不得重试或编造被锁定的数据**。
-  - `RATE_LIMIT_EXCEEDED`（429）：按返回的 `retry_after_seconds`（默认 60 秒）退避后最多重试 1 次。
-  - `deep_fields_locked: true`：基础档密钥调用 `list_cases(depth="full")` 时正常返回基础与核心字段，并明确提示 `methodology`、`dataConflicts`、`attribution.key_learnings`、`caseValueReason` 需升级解锁。
-
----
-
-## 快速开始（安装与依赖）
-
-- **MCP / OpenAPI 客户端**：无需本地安装运行时，直接配置远程服务地址 `https://madbrief.com/api/v1/mcp` 与 Bearer API Key（[获取 API 密钥](https://madbrief.com/account/api-keys)）。
-- **本地校验与飞书示例脚本**：需要 Node.js `20+`（零第三方 npm 依赖）。
-
-### 1. Claude Code（命令行一行接入）
-
-```bash
-claude mcp add --transport http madbrief https://madbrief.com/api/v1/mcp \
-  --header "Authorization: Bearer mk_your_api_key_here"
-```
-
-### 2. Cursor / Claude Desktop（`mcpServers` 配置）
-
-```json
-{
-  "mcpServers": {
-    "madbrief": {
-      "type": "http",
-      "url": "https://madbrief.com/api/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer ${MADBRIEF_API_KEY}"
-      }
-    }
-  }
-}
-```
-
-### 3. OpenAI Codex（`config.toml`）
-
-```toml
-[mcp_servers.madbrief]
-url = "https://madbrief.com/api/v1/mcp"
-bearer_token_env_var = "MADBRIEF_API_KEY"
-```
-
-### 4. Dify / Coze（扣子）/ FastGPT（OpenAPI 导入）
-
-导入根目录 [`dify-openapi.yaml`](./dify-openapi.yaml)，认证方式配置为 Header Bearer Token（`Authorization: Bearer mk_...`）。
-
-### 5. 飞书每日营销早报（零依赖脚本 + GitHub Actions）
+### 3. 零依赖飞书每日营销早报（GitHub Actions）
 
 ```bash
 # 本地预览飞书交互式卡片 JSON（无需密钥，自动拉取公开 /feed/agent）
@@ -132,67 +144,40 @@ FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/your-hook-id" \
 
 在 GitHub Repository Secrets 中配置 `FEISHU_WEBHOOK_URL`（可选配置 `MADBRIEF_API_KEY`），即可启用 [`.github/workflows/daily-brief.yml`](./.github/workflows/daily-brief.yml) 于北京时间每天 `08:15` 自动运行。
 
----
-
-## 目录结构与本地验证
+### 4. 目录结构与本地离线校验
 
 ```text
 madbrief-mcp/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.yml          # 问题反馈模板（含脱敏提醒）
-│   │   └── feature_request.yml     # 需求建议模板
+│   ├── ISSUE_TEMPLATE/             # 问题反馈与需求模板
 │   ├── pull_request_template.md    # PR 自检清单
 │   └── workflows/
 │       ├── ci.yml                  # Push / PR 静态校验与脚本语法 CI
 │       └── daily-brief.yml         # 飞书每日早报定时工作流
-├── examples/
-│   └── feishu-daily-brief.mjs      # 零依赖飞书早报推送脚本
-├── scripts/
-│   └── validate.mjs                # 零依赖本地校验器（JSON/YAML/Link/Secret/Skill）
-├── CHANGELOG.md                    # 版本变更记录
-├── CITATION.cff                    # 引用元数据
-├── CODE_OF_CONDUCT.md              # 行为准则
-├── CONTRIBUTING.md                 # 贡献指南
-├── LICENSE                         # MIT 开源许可证（仅限本接入包文件）
-├── PRIVACY.md                      # 隐私与数据流向说明
-├── README.md                       # 中文文档（本文件）
-├── README_EN.md                    # 英文文档
-├── SECURITY.md                     # 安全披露政策
+├── assets/social-preview.jpg       # 封面图（非 MIT 再分发资产）
+├── examples/feishu-daily-brief.mjs # 零依赖飞书早报推送脚本
+├── scripts/validate.mjs            # 零依赖本地校验器（JSON/YAML/Link/Secret/Skill）
 ├── SKILL.md                        # 通用 Agent Skill 规范（v1.7.0）
-├── claude-cursor-mcp-configs.json  # 多客户端配置片段与示范 Prompt
-├── dify-openapi.yaml               # OpenAPI 3.1.0 规范
-├── glama.json                      # Glama MCP 目录描述文件
-├── server.json                     # MCP Registry 远程服务元数据
-└── smithery.yaml                   # Smithery 托管配置
+├── server.json / smithery.yaml / glama.json / dify-openapi.yaml / claude-cursor-mcp-configs.json
+├── CHANGELOG.md / CITATION.cff / CODE_OF_CONDUCT.md / CONTRIBUTING.md / LICENSE / PRIVACY.md / SECURITY.md
+└── README.md / README_EN.md
 ```
-
-### 本地验证命令
 
 ```bash
 node scripts/validate.mjs
 ```
 
-验证内容涵盖：JSON 清单格式、`SKILL.md` frontmatter 与 14 工具/OpenAPI 对齐、必需治理文件检查、全部 Markdown 相对路径链接解析、启发式密钥扫描与 `examples/feishu-daily-brief.mjs` 语法检查（不联网调用线上 API，亦不代表线上服务运行态验收）。
+校验涵盖：JSON 清单、`SKILL.md` frontmatter 与 14 工具/OpenAPI 映射、治理文件完整性、Markdown 相对链接、启发式密钥扫描与脚本语法检查（纯离线校验，不代表线上运行态验收）。
+
+</details>
 
 ---
 
-## 隐私、凭据与许可范围
+## 许可、治理与支持
 
-- **数据流与凭据**：Agent 调用本连接器时，检索词与过滤条件通过 HTTPS 发送至 `https://madbrief.com`；API Key 仅保存在用户本机配置或环境变量中，本仓库不包含任何真实凭据或遥测脚本。详见 [`PRIVACY.md`](./PRIVACY.md) 与 [`SECURITY.md`](./SECURITY.md)。
-- **许可范围与第三方权利**：
-  - 本仓库中的接入配置文件、Skill 指令、文档与示例脚本按 **MIT License**（见 [`LICENSE`](./LICENSE)）发布。
-  - `https://madbrief.com/api/v1/mcp` 与 `/api/v1/open/*` 托管后端服务、结构化数据库及付费会员权益属于 **MADBRiEF（QOMOB.AI）** 商业服务，受官网服务条款与配额策略约束；被聚合报道的第三方文章与政企招标原文版权归原作者与官方发布机构所有。
-  - 仓库内封面图 `assets/social-preview.jpg` 为 **MADBRiEF / QOMOB.AI** 品牌视觉资产，不随 MIT 代码许可证授权第三方再分发或修改使用。
-- **已知限制**：GitHub 仓库 Social Preview 封面图需在仓库 `Settings → General → Social preview` 手动上传；线上 14 项 MCP 工具需注册并配置 `mk_` 密钥后方可使用（未配置密钥时仅可使用免密钥 `/feed/agent` 公开资讯流）。
-
----
-
-## 路线图与社区协作
-
-- **已交付（v1.7.0）**：Remote Streamable HTTP MCP 14 工具规范、OpenAPI 3.1.0、免密钥 `/feed/agent` 飞书早报模板、本地零依赖校验与 CI 工作流。
-- **后续计划**：补充更多主流 Agent 宿主客户端示例与多语言使用模板（以实际合并提交为准）。
-- **支持与贡献**：请阅读 [`CONTRIBUTING.md`](./CONTRIBUTING.md) 与 [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)；问题反馈请提交 [GitHub Issues](https://github.com/qomob/madbrief-mcp/issues)，商务合作、安全漏洞或账号问题请联系 `admin@madbrief.com`，版权事务请联系 `legal@madbrief.com`。
+- **许可与权利边界**：本仓库接入配置、Skill 说明、文档与示例脚本按 [MIT License](./LICENSE) 开源；托管在 `https://madbrief.com` 的后端 API 与结构化数据属于 MADBRiEF（QOMOB.AI）商业服务；[assets/social-preview.jpg](./assets/social-preview.jpg) 为品牌视觉资产，第三方报道与招标原文版权归原作者与官方机构所有。
+- **治理文档**：[`CHANGELOG.md`](./CHANGELOG.md) · [`PRIVACY.md`](./PRIVACY.md) · [`SECURITY.md`](./SECURITY.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) · [`CITATION.cff`](./CITATION.cff)
+- **支持与反馈**：[GitHub Issues](https://github.com/qomob/madbrief-mcp/issues) · [Agent 接入中心](https://madbrief.com/agent) · 商务/支持/安全：`admin@madbrief.com` · 版权事务：`legal@madbrief.com`
 
 <!-- skillbuddy-community:start -->
 
