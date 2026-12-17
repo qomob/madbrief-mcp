@@ -12,7 +12,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer API key (mk_xxx) created at https://madbrief.com/account/api-keys. 6 basic read tools work on the free tier (100 req/month); upgrade to Pro/Team at https://madbrief.com/membership to unlock all 14 tools.",
+          "description": "Bearer API key (mk_xxx) managed at https://madbrief.com/account/api-keys. Includes 6 core read-only tools (100 req/month base quota); upgrade to MAD Pro/Team at https://madbrief.com/membership to unlock all 14 tools.",
           "isRequired": true,
           "isSecret": true
         }

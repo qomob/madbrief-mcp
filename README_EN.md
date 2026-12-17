@@ -9,7 +9,7 @@
 > Official remote MCP server (`Streamable HTTP`) and Agent Skill integration package (`v1.7.0` · 14 tools) for **[MADBRiEF](https://madbrief.com)** — China & global marketing intelligence, structured brand campaign cases, and 16-category marketing tender leads.
 
 - **Version & Stage**: `v1.7.0` (hosted remote MCP integration & ecosystem distribution package)
-- **Hosted Links**: [Agent Hub](https://madbrief.com/agent) · [Skill Spec](https://madbrief.com/SKILL.md) · [Create Free API Key](https://madbrief.com/account/api-keys) · [MAD Pro / Team Plans](https://madbrief.com/membership)
+- **Hosted Links**: [Agent Hub](https://madbrief.com/agent) · [Skill Spec](https://madbrief.com/SKILL.md) · [API Keys](https://madbrief.com/account/api-keys) · [MAD Pro / Team Plans](https://madbrief.com/membership)
 
 ---
 
@@ -23,7 +23,7 @@
 ### Boundaries & Limitations
 - **Read-only intelligence & tender discovery**: Does not execute ad-platform mutations, contract billing, or general non-marketing web searches.
 - **Literal vs. semantic search**: `search_articles` and `list_cases` use literal substring matching on titles/brands; if a full brand name returns 0 matches, relax narrow filters and retry with the short brand name, or use `search_knowledge` for semantic search.
-- **Empty results vs. locked tiers**: An empty array `[]` means no records matched in MADBRiEF—not that a practice does not exist in the industry. When a Free key hits a Pro/Team tool or locked deep fields, the agent must report the lock rather than fabricating missing fields.
+- **Empty results vs. locked tiers**: An empty array `[]` means no records matched in MADBRiEF—not that a practice does not exist in the industry. When a standard key hits a Pro/Team tool or locked deep fields, the agent must report the lock rather than fabricating missing fields.
 - **Official source of truth**: Tender budgets, submission deadlines, and qualification rules must always be verified against the official procurement announcement.
 
 ---
@@ -51,9 +51,9 @@ flowchart LR
 | Tier | Tool Name | Capability | REST Mapping |
 | :--- | :--- | :--- | :--- |
 | **Keyless Quick Trial** | — | Last 48h deduplicated high-signal marketing news JSON (no API key) | `GET /feed/agent` |
-| **Free Read-Only (6 tools)** | `search_articles` | Search curated marketing articles (category / industry / title keyword) | `GET /api/v1/open/articles` |
-| (Free key: 100 req/month) | `get_article` | Fetch single article detail (6-dim score + evidence + summary) | `GET /api/v1/open/articles/{id}` |
-| | `list_cases` | Search structured campaign cases (`compact` / `full`; 4 deep fields locked on Free) | `GET /api/v1/open/cases` |
+| **Core Read-Only (6 tools)** | `search_articles` | Search curated marketing articles (category / industry / title keyword) | `GET /api/v1/open/articles` |
+| (Base quota: 100 req/month) | `get_article` | Fetch single article detail (6-dim score + evidence + summary) | `GET /api/v1/open/articles/{id}` |
+| | `list_cases` | Search structured campaign cases (`compact` / `full`; 4 deep fields locked on base tier) | `GET /api/v1/open/cases` |
 | | `get_daily_digest` | Fetch the latest MADBRiEF daily marketing digest grouped by channel | `GET /api/v1/open/digest` |
 | | `search_knowledge` | Hybrid vector + keyword semantic search across articles, cases, calendar & clusters | `POST /api/v1/open/knowledge/search` |
 | | `list_event_clusters` | List multi-source corroborated marketing event clusters & impact notes | `GET /api/v1/open/clusters` |
@@ -75,7 +75,7 @@ flowchart LR
 - **Failure behavior**:
   - `SCOPE_NOT_GRANTED` (403), `MONTHLY_QUOTA_EXCEEDED` (429), `TENDER_DAILY_LIMIT_EXCEEDED` (429): returns `isError: true` and `https://madbrief.com/membership`; the agent must **not** retry or fabricate locked data.
   - `RATE_LIMIT_EXCEEDED` (429): wait `retry_after_seconds` (default 60s) and retry at most once.
-  - `deep_fields_locked: true`: on Free `list_cases(depth="full")`, return available fields and state that `methodology`, `dataConflicts`, `attribution.key_learnings`, and `caseValueReason` require MAD Pro / Team.
+  - `deep_fields_locked: true`: on base-tier `list_cases(depth="full")`, return available fields and state that `methodology`, `dataConflicts`, `attribution.key_learnings`, and `caseValueReason` require MAD Pro / Team.
 
 ---
 
