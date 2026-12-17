@@ -1,8 +1,7 @@
 中文 | [English](./README_EN.md)
 
 <p align="center">
-  <img src="assets/brand/qomob-logo.png" alt="Developed by QOMOB.AI" width="160">
-  <img src="assets/brand/skillbuddy-logo.png" alt="Built with SkillBuddy" width="100">
+  <img src="assets/social-preview.jpg" alt="MADBRiEF MCP & Agent Skill — Marketing Intelligence for AI Agents" width="100%">
 </p>
 
 # MADBRiEF MCP & Agent Skill
@@ -184,7 +183,7 @@ node scripts/validate.mjs
 - **许可范围与第三方权利**：
   - 本仓库中的接入配置文件、Skill 指令、文档与示例脚本按 **MIT License**（见 [`LICENSE`](./LICENSE)）发布。
   - `https://madbrief.com/api/v1/mcp` 与 `/api/v1/open/*` 托管后端服务、结构化数据库及付费会员权益属于 **MADBRiEF（QOMOB.AI）** 商业服务，受官网服务条款与配额策略约束；被聚合报道的第三方文章与政企招标原文版权归原作者与官方发布机构所有。
-  - 仓库内品牌标识 `assets/brand/qomob-logo.png` 与 `assets/brand/skillbuddy-logo.png` 为 **QOMOB.AI / SkillBuddy** 商标资产，不随 MIT 代码许可证授权第三方再分发或修改使用。
+  - 仓库内封面图 `assets/social-preview.jpg` 为 **MADBRiEF / QOMOB.AI** 品牌视觉资产，不随 MIT 代码许可证授权第三方再分发或修改使用。
 - **已知限制**：GitHub 仓库 Social Preview 封面图需在仓库 `Settings → General → Social preview` 手动上传；线上 14 项 MCP 工具需注册并配置 `mk_` 密钥后方可使用（未配置密钥时仅可使用免密钥 `/feed/agent` 公开资讯流）。
 
 ---
