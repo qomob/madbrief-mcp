@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest a new client config snippet, workflow template, or documentation improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the integration client, template, or doc improvement you want to see.
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: Explain how marketing teams or Agent developers would use this.
+    validations:
+      required: false
+  - type: checkboxes
+    id: security-check
+    attributes:
+      label: Privacy check
+      options:
+        - label: I confirmed no confidential client data or credentials are included.
+          required: true

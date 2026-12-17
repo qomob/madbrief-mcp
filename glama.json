@@ -1,0 +1,16 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "MADBRiEF Marketing Intelligence & Tender Radar",
+  "version": "1.7.0",
+  "maintainers": ["jonkilin"],
+  "homepage": "https://madbrief.com/agent",
+  "documentation": "https://madbrief.com/SKILL.md",
+  "llmsTxt": "https://madbrief.com/llms.txt",
+  "license": "MIT",
+  "categories": ["marketing", "news", "business-intelligence", "research"],
+  "remote": {
+    "transport": "streamable-http",
+    "url": "https://madbrief.com/api/v1/mcp",
+    "auth": "Bearer API Key (14 tools: 6 free core tools at https://madbrief.com/account/api-keys; Pro/Team at https://madbrief.com/membership)"
+  }
+}

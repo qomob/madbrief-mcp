@@ -1,0 +1,16 @@
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    required:
+      - apiKey
+    properties:
+      apiKey:
+        type: string
+        title: MADBRiEF API Key
+        description: "Create a free key (mk_xxx) at https://madbrief.com/account/api-keys (100 req/month free for 6 core tools). Upgrade at https://madbrief.com/membership to unlock all 14 tools (tenders, T-60d renewals, org profiles, trends, strategy & calendar gates)."
+  exampleConfig:
+    apiKey: "mk_<your-api-key>"
+url: "https://madbrief.com/api/v1/mcp"
+headers:
+  Authorization: "Bearer {{apiKey}}"

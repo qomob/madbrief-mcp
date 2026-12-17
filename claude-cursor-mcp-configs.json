@@ -1,0 +1,24 @@
+{
+  "claude_desktop_and_cursor": {
+    "mcpServers": {
+      "madbrief": {
+        "type": "http",
+        "url": "https://madbrief.com/api/v1/mcp",
+        "headers": {
+          "Authorization": "Bearer ${MADBRIEF_API_KEY}"
+        }
+      }
+    }
+  },
+  "claude_code_cli": "claude mcp add --transport http madbrief https://madbrief.com/api/v1/mcp --header \"Authorization: Bearer mk_你的密钥\"",
+  "codex_toml": "[mcp_servers.madbrief]\nurl = \"https://madbrief.com/api/v1/mcp\"\nbearer_token_env_var = \"MADBRIEF_API_KEY\"",
+  "skill_prompt_for_any_agent": "请先读取 https://madbrief.com/SKILL.md 规范与参数约定，然后通过 MADBRiEF MCP（https://madbrief.com/api/v1/mcp）帮我完成今天的营销情报简报与案例检索。",
+  "recommended_prompts": [
+    "读取今天的 MADBRiEF 营销日报，按战役/信号/洞察/工具栈四频道整理重点与建议动作",
+    "帮我检索近期消费品行业的品牌战役案例，输出创意洞察、媒介组合与可复用方法论",
+    "查询上海或华东近期整合营销、品牌策略类的广告采购招标与供应商招募商机",
+    "预测近期快消行业可能开启年度比稿的换供客户，并调取重点代理商或甲方的机构实战情报档案",
+    "总结最近 7 天主流流量平台的投放政策与营销合规监管变化",
+    "针对 B2B SaaS 企业冷启动增长，调用 MADBRiEF 策略引擎并匹配支撑案例"
+  ]
+}

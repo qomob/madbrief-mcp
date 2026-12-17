@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use MADBRiEF MCP & Agent Skill in your workflow or documentation, please cite it as below."
+title: "MADBRiEF MCP & Agent Skill"
+version: "1.7.0"
+date-released: "2026-12-17"
+authors:
+  - name: "MADBRiEF (QOMOB.AI)"
+repository-code: "https://github.com/qomob/madbrief-mcp"
+url: "https://madbrief.com/agent"
+license: MIT
+keywords:
+  - mcp
+  - model-context-protocol
+  - agent-skills
+  - marketing-intelligence
+  - tender-radar

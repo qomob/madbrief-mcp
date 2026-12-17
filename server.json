@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.madbrief/madbrief-mcp",
+  "title": "MADBRiEF Marketing & Tender Intelligence",
+  "description": "Real-time China & global marketing intelligence, curated daily digest, structured brand campaign cases, platform compliance rules, 16-category marketing tender leads, T-60d account renewal predictions, and organization intelligence dossiers via 14 MCP tools.",
+  "websiteUrl": "https://madbrief.com/agent",
+  "version": "1.7.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://madbrief.com/api/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key (mk_xxx) created at https://madbrief.com/account/api-keys. 6 basic read tools work on the free tier (100 req/month); upgrade to Pro/Team at https://madbrief.com/membership to unlock all 14 tools.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

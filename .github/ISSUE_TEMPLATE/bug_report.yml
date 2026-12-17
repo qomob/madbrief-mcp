@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a broken manifest, Skill instruction issue, or integration bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. **Never paste real `mk_` API keys, webhook URLs, or confidential data below.**
+  - type: input
+    id: client
+    attributes:
+      label: Client / Platform
+      description: e.g., Claude Code, Cursor, Claude Desktop, OpenClaw, Dify, Coze, Node.js
+      placeholder: Claude Code / Cursor / Dify
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected vs. actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Share sanitized config or commands used (redact any tokens).
+    validations:
+      required: true
+  - type: checkboxes
+    id: security-check
+    attributes:
+      label: Security check
+      options:
+        - label: I confirmed no real API keys, tokens, or private secrets are included in this report.
+          required: true

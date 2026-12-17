@@ -1,0 +1,28 @@
+name: MADBRiEF Daily Marketing Brief to Feishu
+
+on:
+  schedule:
+    # 北京时间每天 08:15（UTC 00:15）自动推送
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Push MADBRiEF Daily Brief to Feishu
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          MADBRIEF_API_KEY: ${{ secrets.MADBRIEF_API_KEY }}
+        run: node examples/feishu-daily-brief.mjs
