@@ -1,8 +1,7 @@
 [中文](./README.md) | English
 
 <p align="center">
-  <img src="assets/brand/qomob-logo.png" alt="Developed by QOMOB.AI" width="160">
-  <img src="assets/brand/skillbuddy-logo.png" alt="Built with SkillBuddy" width="100">
+  <img src="assets/social-preview.jpg" alt="MADBRiEF MCP & Agent Skill — Marketing Intelligence for AI Agents" width="100%">
 </p>
 
 # MADBRiEF MCP & Agent Skill
@@ -184,7 +183,7 @@ Checks JSON manifests, `SKILL.md` frontmatter and 14-tool alignment against `dif
 - **License & Third-Party Rights**:
   - The integration manifests, Skill specification, documentation, and example scripts in this repository are licensed under the **MIT License** ([`LICENSE`](./LICENSE)).
   - The hosted backend API (`https://madbrief.com/api/v1/mcp`, `/api/v1/open/*`) and curated datasets are commercial services operated by **MADBRiEF (QOMOB.AI)** and governed by platform terms and API quota rules. Aggregated third-party articles and official procurement notices remain the property of their respective authors and publishers.
-  - Brand logos (`assets/brand/qomob-logo.png` and `assets/brand/skillbuddy-logo.png`) are trademarks of **QOMOB.AI / SkillBuddy** and are not licensed for third-party redistribution or modification under the MIT code license.
+  - The cover artwork (`assets/social-preview.jpg`) is brand artwork of **MADBRiEF / QOMOB.AI** and is not licensed for third-party redistribution or modification under the MIT code license.
 - **Known Limitations**: GitHub repository Social Preview artwork must be uploaded manually in `Settings → General → Social preview`; full 14-tool access requires an `mk_` API key (unauthenticated quick trial is limited to `/feed/agent`).
 
 ---
