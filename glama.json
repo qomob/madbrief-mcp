@@ -11,6 +11,6 @@
   "remote": {
     "transport": "streamable-http",
     "url": "https://madbrief.com/api/v1/mcp",
-    "auth": "Bearer API Key (14 tools: 6 free core tools at https://madbrief.com/account/api-keys; Pro/Team at https://madbrief.com/membership)"
+    "auth": "Bearer API Key (14 tools: manage keys at https://madbrief.com/account/api-keys; unlock all 14 tools with MAD Pro/Team at https://madbrief.com/membership)"
   }
 }

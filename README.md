@@ -9,7 +9,7 @@
 > **MADBRiEF（疯狂简报）** 面向 AI Agent 的营销情报、结构化案例库与 **MAD标讯** 商机雷达官方接入包（Remote Streamable HTTP MCP `v1.7.0` · 14 项工具）。
 
 - **版本与阶段**：`v1.7.0`（线上托管远程 MCP 接入与生态分发包）
-- **在线入口**：[Agent 接入中心](https://madbrief.com/agent) · [Skill 规范](https://madbrief.com/SKILL.md) · [免费密钥申请](https://madbrief.com/account/api-keys) · [MAD Pro / Team 套餐](https://madbrief.com/membership)
+- **在线入口**：[Agent 接入中心](https://madbrief.com/agent) · [Skill 规范](https://madbrief.com/SKILL.md) · [API 密钥管理](https://madbrief.com/account/api-keys) · [MAD Pro / Team 套餐](https://madbrief.com/membership)
 
 ---
 
@@ -23,7 +23,7 @@
 ### 决策边界与不适用场景
 - **仅提供结构化营销情报与公开招投标线索**，不替代投放账户后台操作、发票/合同管理或通用非营销领域网页搜索。
 - **字面匹配与语义检索区分**：`search_articles`、`list_cases` 的关键词与品牌筛选为字面子串匹配；当品牌全称未命中时应放宽过滤并用行业简称复查，开放性主题查询请使用 `search_knowledge`。
-- **空结果与权限锁定**：返回空数组 `[]` 仅表示库内未命中当前筛选条件，不等同于“业内不存在”；Free 密钥调用进阶工具或深字段被锁定时，不得编造未返回字段。
+- **空结果与权限锁定**：返回空数组 `[]` 仅表示库内未命中当前筛选条件，不等同于“业内不存在”；基础档密钥调用进阶工具或深字段被锁定时，不得编造未返回字段。
 - **官方原文为准**：所有标讯预算、报名截止时间与资质要求均须以政企采购官方原文公告为准。
 
 ---
@@ -51,9 +51,9 @@ flowchart LR
 | 分层 | 工具名 | 能力说明 | 接口映射 |
 | :--- | :--- | :--- | :--- |
 | **免密钥快速体验** | — | 近 48 小时去重高信号营销资讯流（无需 API Key，仅公开近期资讯） | `GET /feed/agent` |
-| **Free 基础只读（6 项）** | `search_articles` | 搜索精选营销资讯（分类 / 行业 / 标题关键词筛选） | `GET /api/v1/open/articles` |
-| （免费密钥 100 次/月） | `get_article` | 获取单篇营销资讯详情（6 维评分 + 证据链 + 摘要） | `GET /api/v1/open/articles/{id}` |
-| | `list_cases` | 检索结构化品牌营销案例库（`compact` / `full`；Free 档锁定 4 项深字段） | `GET /api/v1/open/cases` |
+| **基础只读（6 项）** | `search_articles` | 搜索精选营销资讯（分类 / 行业 / 标题关键词筛选） | `GET /api/v1/open/articles` |
+| （基础额度 100 次/月） | `get_article` | 获取单篇营销资讯详情（6 维评分 + 证据链 + 摘要） | `GET /api/v1/open/articles/{id}` |
+| | `list_cases` | 检索结构化品牌营销案例库（`compact` / `full`；基础档锁定 4 项深字段） | `GET /api/v1/open/cases` |
 | | `get_daily_digest` | 获取最新一期 MADBRiEF 每日营销日报（按频道分组） | `GET /api/v1/open/digest` |
 | | `search_knowledge` | 向量 + 关键词混合语义检索全站知识库（案例/文章/日历/事件簇） | `POST /api/v1/open/knowledge/search` |
 | | `list_event_clusters` | 获取多源交叉印证的营销事件脉络与影响评估 | `GET /api/v1/open/clusters` |
@@ -75,13 +75,13 @@ flowchart LR
 - **异常与失败行为**：
   - `SCOPE_NOT_GRANTED`（403）/ `MONTHLY_QUOTA_EXCEEDED`（429）/ `TENDER_DAILY_LIMIT_EXCEEDED`（429）：工具返回 `isError: true` 与升级指引 `https://madbrief.com/membership`，Agent **不得重试或编造被锁定的数据**。
   - `RATE_LIMIT_EXCEEDED`（429）：按返回的 `retry_after_seconds`（默认 60 秒）退避后最多重试 1 次。
-  - `deep_fields_locked: true`：Free 密钥调用 `list_cases(depth="full")` 时正常返回基础与核心字段，并明确提示 `methodology`、`dataConflicts`、`attribution.key_learnings`、`caseValueReason` 需升级解锁。
+  - `deep_fields_locked: true`：基础档密钥调用 `list_cases(depth="full")` 时正常返回基础与核心字段，并明确提示 `methodology`、`dataConflicts`、`attribution.key_learnings`、`caseValueReason` 需升级解锁。
 
 ---
 
 ## 快速开始（安装与依赖）
 
-- **MCP / OpenAPI 客户端**：无需本地安装运行时，直接配置远程服务地址 `https://madbrief.com/api/v1/mcp` 与 Bearer API Key（[获取免费密钥](https://madbrief.com/account/api-keys)）。
+- **MCP / OpenAPI 客户端**：无需本地安装运行时，直接配置远程服务地址 `https://madbrief.com/api/v1/mcp` 与 Bearer API Key（[获取 API 密钥](https://madbrief.com/account/api-keys)）。
 - **本地校验与飞书示例脚本**：需要 Node.js `20+`（零第三方 npm 依赖）。
 
 ### 1. Claude Code（命令行一行接入）

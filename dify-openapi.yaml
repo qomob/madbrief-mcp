@@ -4,7 +4,7 @@ info:
   version: 1.7.0
   description: |
     MADBRiEF（疯狂简报）开放平台 API，面向 AI Agent、Dify、Coze（扣子）与自动化工作流提供营销资讯、每日简报、结构化案例库、语义知识检索、多源事件脉络、趋势信号、策略推荐、营销日历五道门、MAD 标讯商机、T-60d 换供预测与机构情报档案（对应 MCP v1.7.0 全部 14 项能力 + 免密钥 /feed/agent）。
-    - 免费密钥创建：https://madbrief.com/account/api-keys（`mk_xxx`）
+    - API 密钥管理：https://madbrief.com/account/api-keys（`mk_xxx`）
     - 升级 MAD Pro / Team：https://madbrief.com/membership
     - Skill 规范：https://madbrief.com/SKILL.md
     - MCP Server：https://madbrief.com/api/v1/mcp
